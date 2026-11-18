@@ -7,15 +7,18 @@ while True:
     print("3. Wifi")
     print("4. Exit")
 
-    choice = input("Choose: ")
-
+    choice = input("Choose: ").strip()
 
     if choice == "1":
         text = input("Enter text or link: ")
-        file = input("File name")
+        file = input("File name: ").strip()
+        if not file.endswith(".png"):
+            file = file + ".png"
+
         img = qrcode.make(text)
-        img.save(file+".png")
-        print("saved", file+ ".png")
+        img.save(file)
+        print("QR code saved as", file)
+        img.show()
 
     elif choice == "2":
         first = input("Enter firstname: ")
@@ -23,20 +26,19 @@ while True:
         phone = input("Enter phone.no.: ")
         email = input("Enter Email: ")
 
-        full = first +""+last
-        card = ["Begin:Vcard","VERSION:3.0"]
-        card.append("N:"+last+";"+first)
-        card.append("FN"+full)
-        card.append("TEL"+phone)
-        card.append("EMAIL"+email)
+        full = first + " " + last
+        card = ["BEGIN:VCARD", "VERSION:3.0"]
+        card.append("N:" + last + ";" + first)
+        card.append("FN:" + full)
+        card.append("TEL:" + phone)
+        card.append("EMAIL:" + email)
         card.append("END:VCARD")
         vcard = "\n".join(card)
 
         img = qrcode.make(vcard)
         img.save("contact_qr.png")
-        print("saved: contact_qr.png")
-
-
+        print("QR code saved as contact_qr.png")
+        img.show()
 
     elif choice == "3":
         ssid = input("wifi name: ")
@@ -47,7 +49,8 @@ while True:
 
         img = qrcode.make(wifi)
         img.save("wifi_qr.png")
-        print("saved: wifi_qr.png")
+        print("QR code saved as wifi_qr.png")
+        img.show()
 
     elif choice == "4":
         print("Exit")
